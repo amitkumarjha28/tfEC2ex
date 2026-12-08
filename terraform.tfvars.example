@@ -1,0 +1,18 @@
+# Vault settings (VAULT_ADDR and VAULT_TOKEN can be set via environment variables)
+# vault_address           = "https://vault.example.com:8200"
+# vault_namespace         = "admin" # Vault Enterprise / HCP Vault Dedicated only
+vault_aws_mount           = "aws"
+vault_aws_role            = "terraform-ec2-deployer"
+vault_aws_credential_type = "sts"
+vault_aws_sts_ttl         = "15m"
+vault_kv_mount            = "secret"
+vault_kv_path_prefix      = "ec2"
+
+# AWS & EC2 settings
+aws_region            = "us-east-1"
+environment           = "dev"
+instance_name         = "app-server-01"
+instance_type         = "t3.micro"
+os_type               = "linux" # Use "windows" to also decrypt & store Windows Administrator password
+key_algorithm         = "RSA"   # "RSA" or "ED25519" (Windows requires "RSA")
+allowed_ingress_cidrs = ["203.0.113.10/32"]
